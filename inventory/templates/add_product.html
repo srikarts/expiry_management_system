@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}
+Add Product Batch
+{% endblock %}
+{% block content %}
+    <h2>Add Product Batch</h2>
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="name" placeholder="Product Name" class="form-control w-50 mb-2" required>
+        <input type="number" name="price" placeholder="Selling Price" class="form-control w-50 mb-2" required>
+        <input type="number" name="quantity" placeholder="Quantity" class="form-control w-50 mb-2" required>
+        <input type="number" name="cost_price" placeholder="Cost Price" class="form-control w-50 mb-2" required>
+        <label for="in_date" class="form-label">Enter the date of arrival</label>
+        <input type="date" name="arr_date" class="form-control mb-2" required>
+        <label for="in_date" class="form-label">Enter the date of expiry</label>
+        <input type="date" name="expiry_date" class="form-control mb-2" required>
+        <button type="submit" class="btn btn-success">Add Product</button>
+    </form>
+{% endblock %}

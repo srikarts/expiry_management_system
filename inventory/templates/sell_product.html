@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}SGS | Sell product{% endblock %}
+{% block content %}
+    <h2>Sell Product</h2>
+    <form method="POST">
+        {% csrf_token %}
+        <label for="batch_id" class="form-label">Select Batch</label>
+            <select name="batch_id" id="batch_id" class="form-select mb-4" required>
+                {% for batch in batches %}
+                    <option value="{{ batch.id }}">
+                        {{ batch.product.name }} | Qty: {{ batch.quantity }} | Exp: {{ batch.expiry_date }}
+                    </option>
+                {% endfor %}
+            </select>
+        <input type="number" name="quantity_sold" placeholder="Quantity Sold" class="form-control mb-2" required>
+        <button type="submit" class="btn bth-warning">Sell</button>
+    </form>
+{% endblock %}
